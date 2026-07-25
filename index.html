@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SUNNY - FREE FIRE TOKEN GENERATOR - Extract EAT tokens easily">
+    <title>SUNNY - Free Fire Token Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <span class="logo-text">☀️</span>
+                </div>
+                <h1>SUNNY</h1>
+            </div>
+            <p class="subtitle">FREE FIRE TOKEN GENERATOR</p>
+            <p class="developer">by Sunny</p>
+        </div>
+
+        <!-- Banner -->
+        <div class="banner">
+            <div class="banner-content">
+                <span class="banner-icon">⚡</span>
+                <span class="banner-text">Fast & Secure Token Extraction</span>
+            </div>
+        </div>
+
+        <!-- How to Use -->
+        <div class="how-to-use">
+            <h2>📖 HOW TO USE</h2>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Select Provider & Login</h3>
+                        <p>Choose your preferred login method below</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Complete Authentication</h3>
+                        <p>Login with your Garena account</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Copy Callback URL</h3>
+                        <p>After login, find URL with <code>eat=</code> parameter</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Paste & Generate</h3>
+                        <p>Paste URL or just the EAT token and click GENERATE</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Providers -->
+        <div class="providers-section">
+            <h3>SELECT PROVIDER & LOGIN</h3>
+            <div class="providers">
+                <a href="https://id.garena.com/oauth/authorize?app_id=11602&redirect_uri=https://api-ticket.ff.gameid.garena.co.id/oauth/callback/&response_type=code&client_id=11602" class="provider google" target="_blank">
+                    <span>🔍</span>
+                    <span>Google</span>
+                </a>
+                <a href="https://id.garena.com/oauth/authorize?app_id=11602&redirect_uri=https://api-ticket.ff.gameid.garena.co.id/oauth/callback/&response_type=code&client_id=11602" class="provider facebook" target="_blank">
+                    <span>📘</span>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://id.garena.com/oauth/authorize?app_id=11602&redirect_uri=https://api-ticket.ff.gameid.garena.co.id/oauth/callback/&response_type=code&client_id=11602" class="provider apple" target="_blank">
+                    <span>🍎</span>
+                    <span>Apple</span>
+                </a>
+                <a href="https://id.garena.com/oauth/authorize?app_id=11602&redirect_uri=https://api-ticket.ff.gameid.garena.co.id/oauth/callback/&response_type=code&client_id=11602" class="provider twitter" target="_blank">
+                    <span>𝕏</span>
+                    <span>Twitter</span>
+                </a>
+                <a href="https://id.garena.com/oauth/authorize?app_id=11602&redirect_uri=https://api-ticket.ff.gameid.garena.co.id/oauth/callback/&response_type=code&client_id=11602" class="provider vk" target="_blank">
+                    <span>ВК</span>
+                    <span>VK</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <h3>PASTE URL OR EAT TOKEN</h3>
+            <textarea id="urlInput" placeholder="Paste kiosgamer URL or Eat token here...&#10;Supports full URL or raw token&#10;Example: https://discstore.recargajogo.com.br/?eat=14f060774299fb93a5..."></textarea>
+            <p class="input-hint">✓ Supports full URL or raw token</p>
+        </div>
+
+        <!-- Output Section -->
+        <div id="outputSection" class="output-section hidden">
+            <div class="output-box">
+                <h3>✅ EXTRACTED TOKEN</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">EAT Token:</span>
+                        <span id="eatToken" class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Account ID:</span>
+                        <span id="accountId" class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Nickname:</span>
+                        <span id="nickname" class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Region:</span>
+                        <span id="region" class="info-value">-</span>
+                    </div>
+                </div>
+
+                <div class="response-box">
+                    <h4>Generated Response:</h4>
+                    <pre id="responseOutput"></pre>
+                    <button id="copyBtn" class="copy-btn">📋 COPY RESPONSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button id="generateBtn" class="generate-btn">GENERATE ACCESS →</button>
+
+        <!-- Connect Section -->
+        <div class="connect-section">
+            <h3>CONNECT WITH SUNNY</h3>
+            <div class="social-links">
+                <a href="https://t.me/tipenipe99" class="social-btn telegram" target="_blank">
+                    <span>📱</span>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://youtube.com/@sunny" class="social-btn youtube" target="_blank">
+                    <span>🎥</span>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://instagram.com/sunny" class="social-btn instagram" target="_blank">
+                    <span>📸</span>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://github.com/tipenipe99" class="social-btn github" target="_blank">
+                    <span>🐙</span>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>⚠️ For Educational & Research Purposes Only</p>
+            <p>Made with ❤️ by Sunny</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
