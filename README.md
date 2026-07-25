@@ -1,0 +1,2 @@
+# sunny-ff-token
+FREEFIRE TOKEN GENRATOR
